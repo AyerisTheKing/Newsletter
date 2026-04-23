@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Учебные Материалы</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Подключаем иконки FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Подключаем Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <div class="background-animated"></div>
+    
+    <header>
+        <button id="adminBtn" class="icon-btn" title="Панель учителя">
+            <i class="fas fa-plus"></i>
+        </button>
+        <h1>Учебные Материалы</h1>
+        <div style="width: 40px;"></div> <!-- Пустой блок для центрирования заголовка -->
+    </header>
+
+    <main>
+        <div id="announcementsList" class="announcements-container">
+            <!-- Сюда будут загружаться объявления -->
+            <div class="loader">Загрузка...</div>
+        </div>
+    </main>
+
+    <!-- Модальное окно авторизации -->
+    <div id="authModal" class="modal">
+        <div class="modal-content glass">
+            <span class="close-btn" id="closeAuth">&times;</span>
+            <h2>Вход для учителя</h2>
+            <input type="password" id="adminPassword" placeholder="Введите пароль">
+            <button id="loginBtn" class="primary-btn">Войти</button>
+            <p id="authError" class="error-text"></p>
+        </div>
+    </div>
+
+    <!-- Модальное окно добавления объявления -->
+    <div id="addModal" class="modal">
+        <div class="modal-content glass">
+            <span class="close-btn" id="closeAdd">&times;</span>
+            <h2>Новое объявление</h2>
+            <input type="text" id="titleInput" placeholder="Заголовок">
+            <input type="url" id="linkInput" placeholder="Ссылка (например, https://...)">
+            <textarea id="descInput" placeholder="Описание..." rows="4"></textarea>
+            <button id="publishBtn" class="primary-btn">Опубликовать</button>
+            <button id="logoutBtn" class="secondary-btn" style="margin-top: 10px;">Выйти из панели учителя</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
